@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vidgen AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="studio">
+        <div class="panel prompt-panel">
+          <div class="brand">
+            <div class="brand-mark">V</div>
+            <div>
+              <span>Vidgen AI</span>
+              <small>нейрогенерация видео</small>
+            </div>
+          </div>
+
+          <form id="generationForm" class="generator">
+            <label for="prompt">Промпт</label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="8"
+              placeholder="Например: футуристический поезд едет через ночной город, мягкий свет, кинематографичный стиль"
+              required
+            ></textarea>
+
+            <button id="enhanceButton" class="ghost-button prompt-action" type="button">
+              Улучшить промпт
+            </button>
+
+            <div class="controls">
+              <label>
+                Модель
+                <select id="model" name="model">
+                  <option value="kwaivgi/kling-video-o1">Kling Video O1</option>
+                </select>
+              </label>
+
+              <label>
+                Формат
+                <select id="ratio" name="ratio">
+                  <option value="16:9">16:9</option>
+                  <option value="9:16">9:16</option>
+                  <option value="1:1">1:1</option>
+                </select>
+              </label>
+
+              <label>
+                Длина
+                <select id="duration" name="duration">
+                  <option value="5">5 сек</option>
+                  <option value="10">10 сек</option>
+                </select>
+              </label>
+
+              <label>
+                Качество
+                <select id="resolution" name="resolution">
+                  <option value="720p">720p</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="generate-button" type="submit">
+              <span class="button-icon">▶</span>
+              Сгенерировать видео
+            </button>
+          </form>
+        </div>
+
+        <section class="preview-area">
+          <div class="preview-header">
+            <div>
+              <p>Предпросмотр</p>
+              <h1>Видео появится здесь</h1>
+            </div>
+            <span id="statusBadge" class="status-badge idle">готово</span>
+          </div>
+
+          <div id="videoFrame" class="video-frame">
+            <div class="ambient-scene" aria-hidden="true">
+              <div class="sun"></div>
+              <div class="horizon"></div>
+              <div class="road"></div>
+              <div class="spark spark-one"></div>
+              <div class="spark spark-two"></div>
+              <div class="spark spark-three"></div>
+            </div>
+
+            <div id="placeholder" class="placeholder">
+              <span>AI VIDEO</span>
+              <strong>Введите промпт и запустите генерацию</strong>
+            </div>
+
+            <div id="loader" class="loader hidden">
+              <div class="spinner"></div>
+              <strong>Генерирую сцену</strong>
+              <span id="progressText">0%</span>
+            </div>
+
+            <video id="resultVideo" class="result-video hidden" controls playsinline></video>
+          </div>
+
+          <div class="output-panel">
+            <div>
+              <span>Текущий запрос</span>
+              <p id="currentPrompt">Промпт пока не задан.</p>
+            </div>
+            <button id="resetButton" class="ghost-button" type="button">Сбросить</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
