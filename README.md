@@ -1,17 +1,21 @@
 # Vidgen AI
 
+Небольшое демо пет-проекта для генерации видео по текстовому запросу. Работает в браузере, работает через Node.js HTTP сервер. 
 A small browser interface for an AI video generation workflow, served by a Node.js HTTP server.
 
-## Run locally
+## Локальный запуск
 
-```bash
+```
+npm install
+```
+
+```
 npm run dev
 ```
 
-The server uses port `5173` by default. Set `PORT` to use another port.
+По умолчанию сервер использует порт `5173`. Пропишите `PORT` для выбора другого порта.
 
-## Screenshots
+## Скриншот
 
-<!-- Add screenshots to docs/screenshots/ and link them here. -->
 <img width="1710" height="993" alt="image" src="https://github.com/user-attachments/assets/e0e7357a-4d0c-48a8-998c-dccc10f33863" />
 
