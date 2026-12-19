@@ -1,7 +1,7 @@
 # Vidgen AI
 
 Небольшое демо пет-проекта для генерации видео по текстовому запросу. Работает в браузере, работает через Node.js HTTP сервер. 
-A small browser interface for an AI video generation workflow, served by a Node.js HTTP server.
+По-сути, это браузерная оболочка для API генеративных моделей. 
 
 ## Локальный запуск
 
